@@ -1,0 +1,16 @@
+{
+  "name": "sl-games-online",
+  "version": "1.0.0",
+  "description": "SL Discord Server Online Games Hub — Codenames 5x5 & Mafia (Real-Time Socket.IO)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.8.1"
+  }
+}
