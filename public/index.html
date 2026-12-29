@@ -1,11 +1,62 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ألعاب SL</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ألعاب SL</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 20px; background: #f4f4f9; }
+        .game-card { background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); max-width: 500px; margin: 0 auto; }
+        .room-code { font-weight: bold; color: #007bff; font-size: 1.25em; }
+    </style>
 </head>
 <body>
-  <h1>مرحباً بك في ألعاب SL</h1>
+
+    <div id="app" class="game-card">
+        <h1>... جاري تحميل اللعبة</h1>
+    </div>
+
+    <script>
+        // دالة قراءة المتغيرات من الرابط
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        const app = document.getElementById('app');
+        const path = window.location.pathname.toLowerCase();
+        const room = getQueryParam('room');
+
+        if (room) {
+            if (path.includes('mafia')) {
+                app.innerHTML = `
+                    <h1>لعبة المافيا</h1>
+                    <p>أنت الآن في الغرفة:</p>
+                    <div class="room-code">${room}</div>
+                    <br>
+                    <p>في انتظار بدء الجولة وتوزيع الأدوار...</p>
+                `;
+            } else if (path.includes('codenames')) {
+                app.innerHTML = `
+                    <h1>لعبة كودنيمز</h1>
+                    <p>أنت الآن في الغرفة:</p>
+                    <div class="room-code">${room}</div>
+                    <br>
+                    <p>تجهيز بطاقات التلميحات للعملاء...</p>
+                `;
+            } else {
+                app.innerHTML = `
+                    <h1>مرحباً بك في ألعاب SL</h1>
+                    <p>الغرفة المختارة: <span class="room-code">${room}</span></p>
+                    <p>يرجى اختيار طور اللعب المناسب.</p>
+                `;
+            }
+        } else {
+            app.innerHTML = `
+                <h1>مرحباً بك في ألعاب SL</h1>
+                <p>لم يتم تحديد غرفة. يرجى الدخول عبر الروابط المرسلة في ديسكورد!</p>
+            `;
+        }
+    </script>
 </body>
 </html>
